@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nożyczki – cięcie MP3 i filmów</title>
+<title>Przycinanie – cięcie MP3 i filmów</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%231d3530'/%3E%3Cg fill='none' stroke='%23ffd75e' stroke-width='3.5' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='5'/%3E%3Ccircle cx='14' cy='34' r='5'/%3E%3Cpath d='M18 17l22 17M18 31l22-17'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--tlo:#0f1b19;--p:#182a26;--p2:#223a35;--l:#34534c;--t:#eef5f1;--t2:#a9c4bb;--z:#ffd75e;--c:#ff7a4d;--m:#74d6ae}
@@ -37,7 +37,7 @@ h2{font:600 19px/1.2 Bahnschrift,"Segoe UI",sans-serif;margin:0 0 10px}.mal{colo
 kbd{background:var(--p2);border:1px solid var(--l);border-radius:4px;padding:0 6px;font:inherit;font-size:13px}
 @media(max-width:900px){.dol{grid-template-columns:minmax(0,1fr)}main{padding:14px}}
 </style></head><body>
-<header><svg viewBox="0 0 48 48" fill="none" stroke="#ffd75e" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="6"/><circle cx="12" cy="35" r="6"/><path d="M17 17l26 19M17 31l26-19"/></svg><h1>Nożyczki</h1><span>autor Adam Bryks 2026 · v1.00</span></header>
+<header><svg viewBox="0 0 48 48" fill="none" stroke="#ffd75e" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="6"/><circle cx="12" cy="35" r="6"/><path d="M17 17l26 19M17 31l26-19"/></svg><h1>Przycinanie</h1><span>autor Adam Bryks 2026 · v1.02</span></header>
 <main>
 <p id="info" role="status" hidden></p>
 <div id="start"><svg viewBox="0 0 120 60" aria-hidden="true"><g fill="#74d6ae"><rect x="4" y="22" width="5" height="16" rx="2"/><rect x="13" y="12" width="5" height="36" rx="2"/><rect x="22" y="4" width="5" height="52" rx="2"/><rect x="31" y="16" width="5" height="28" rx="2"/><rect x="40" y="24" width="5" height="12" rx="2"/></g><path d="M59 2v56" stroke="#ffd75e" stroke-width="2.5" stroke-dasharray="5 5"/><g fill="#5a4038"><rect x="74" y="20" width="5" height="20" rx="2"/><rect x="83" y="8" width="5" height="44" rx="2"/><rect x="92" y="14" width="5" height="32" rx="2"/><rect x="101" y="24" width="5" height="12" rx="2"/><rect x="110" y="18" width="5" height="24" rx="2"/></g></svg>
@@ -47,11 +47,11 @@ kbd{background:var(--p2);border:1px solid var(--l);border-radius:4px;padding:0 6
 <div class="wiersz" id="plikW"><div><div id="nazwa"></div><div id="dane"></div></div><button id="inny" class="pcha">Otwórz inny plik</button></div>
 <div id="scena" hidden><video id="film" playsinline preload="auto"></video></div>
 <canvas id="fala" aria-label="Wykres dźwięku. Przeciągnij myszką, żeby zaznaczyć."></canvas><canvas id="mapa" aria-label="Cały plik"></canvas>
-<div class="wiersz pasekN"><button id="graj"></button><div class="zeg" id="zegar">0:00.00</div><div id="calosc"></div>
+<div class="wiersz pasekN"><button class="skok" data-s="-10" title="10 sekund do tyłu">« 10 s</button><button class="skok" data-s="-3" title="3 sekundy do tyłu">‹ 3 s</button><button id="graj"></button><button class="skok" data-s="3" title="3 sekundy do przodu">3 s ›</button><button class="skok" data-s="10" title="10 sekund do przodu">10 s »</button><div class="zeg" id="zegar">0:00.00</div><div id="calosc"></div>
 <div class="wiersz pcha"><button id="zm" title="Oddal">−</button><button id="zp" title="Przybliż">+</button><button id="lupa">Przybliż zaznaczone</button><button id="zc">Cały plik</button></div></div>
 <div class="wiersz zazn"><button id="poczT">Początek tutaj</button><label>od <input type="text" id="tA" placeholder="0:00.00" inputmode="decimal"></label><button id="konT">Koniec tutaj</button><label>do <input type="text" id="tB" placeholder="0:00.00" inputmode="decimal"></label><span class="mal">długość <b id="tD">–</b></span>
 <div class="wiersz pcha"><button id="odsl">Posłuchaj zaznaczonego</button><button id="odznacz">Odznacz</button><button id="wytnij">Wytnij zaznaczone</button><button id="cofnij">Cofnij</button></div></div>
-<p class="mal">Przeciągnij myszką po wykresie, żeby zaznaczyć. Kółko myszy przybliża. <kbd>spacja</kbd> graj, <kbd>P</kbd> początek, <kbd>K</kbd> koniec, <kbd>Entf</kbd> wytnij, <kbd>Strg</kbd>+<kbd>Z</kbd> cofnij.</p>
+<p class="mal">Przeciągnij myszką po wykresie, żeby zaznaczyć. Kliknij w wykres, żeby tam przeskoczyć. Kółko myszy przybliża. <kbd>spacja</kbd> graj, <kbd>←</kbd> <kbd>→</kbd> 3 s do tyłu / do przodu, <kbd>P</kbd> początek, <kbd>K</kbd> koniec, <kbd>Entf</kbd> wytnij, <kbd>Strg</kbd>+<kbd>Z</kbd> cofnij.</p>
 <div class="dol"><section id="panelD"><h2>Popraw dźwięk</h2><div class="wiersz" id="presety"></div><p class="mal" id="jakosc"></p><div id="suwaki"></div>
 <label class="hak"><input type="checkbox" id="norm">Ustaw dobrą głośność (jak w Spotify), bez trzasków</label>
 <div class="wiersz"><button id="ab"></button><button id="szumP" title="Zaznacz kawałek, gdzie słychać tylko szum">Zaznaczone to sam szum – naucz się go</button></div></section>
@@ -1941,22 +1941,22 @@ async function graj(lista){
         while(kiedy-ctx.currentTime>.6){await new Promise(r=>setTimeout(r,60));if(nr!==grNr)return;}}
       kolejka.push([kiedy,null,0]);}catch(e){console.error(e);if(nr===grNr)stop();}})();
   }
-  requestAnimationFrame(tik);
+  requestAnimationFrame(()=>tik(nr));
 }
-function tik(){
-  if(!gra||!S)return;
+function tik(nr){
+  if(!gra||!S||nr!==grNr)return;
   if(S.v){const f=$('film'),c=grCzesci[f._i];S.poz=f.currentTime;if(f.ended||f.currentTime>=c[1]-.01){f._i++;if(f._i>=grCzesci.length){S.poz=c[1];stop();rysuj();return;}f.currentTime=grCzesci[f._i][0];}}
   else{const t=ctx.currentTime-(wezel?(2048+S.sr*.005)/S.sr:0);while(kolejka.length>1&&kolejka[1][0]<=t)kolejka.shift();const k=kolejka[0];
     if(k){if(k[1]===null){if(t>=k[0]){const o=grCzesci[grCzesci.length-1];S.poz=o[1];stop();rysuj();return;}}else if(t>=k[0])S.poz=k[1]+Math.min(k[2],t-k[0]);}}
   if(S.poz>S.od+S.ile||S.poz<S.od){S.od=Math.max(0,Math.min(S.dur-S.ile,S.poz-S.ile*.05));}
-  rysuj();requestAnimationFrame(tik);
+  rysuj();requestAnimationFrame(()=>tik(nr));
 }
 function stop(){grNr++;gra=false;for(const z of zrodla){try{z.onended=null;z.stop();}catch(e){}}zrodla.clear();kolejka=[];$('film').pause();przyciskGraj();}
 function przyciskGraj(){$('graj').innerHTML=gra?'<svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg>Stop':'<svg viewBox="0 0 20 20"><path d="M5 2.5v15l12-7.5z"/></svg>Graj';}
 // od pozycji do konca, z pominieciem wycietych miejsc
 const odPoz=t=>{const w=S.czesci.filter(c=>c[1]>t+.02).map(c=>[Math.max(c[0],t),c[1]]);return w.length?w:S.czesci;};
 function grajStop(){if(!S)return;gra?stop():graj(odPoz(S.poz));}
-function idz(t){if(!S)return;t=Math.max(0,Math.min(S.dur,t));const g=gra;S.poz=t;if(S.v&&!g)$('film').currentTime=t;if(g)graj(odPoz(t));rysuj();}
+function idz(t){if(!S)return;t=Math.max(0,Math.min(S.dur,t));const g=gra;S.poz=t;if(t<S.od||t>S.od+S.ile)S.od=Math.max(0,Math.min(S.dur-S.ile,t-S.ile/2));if(S.v&&!g)$('film').currentTime=t;if(g)graj(odPoz(t));rysuj();}
 function podepnijFilm(){$('film').addEventListener('click',grajStop);$('film').addEventListener('error',()=>{if(S&&S.v)info('Podgląd filmu nie działa w tej przeglądarce, ale szybkie cięcie zwykle i tak się uda.',true);});}
 
 // ---------- ciecie ----------
@@ -2160,7 +2160,7 @@ $('wybierz').onclick=$('inny').onclick=async()=>{
 $('plik').onchange=e=>{otworz(e.target.files[0]);e.target.value='';};
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('nad');});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('nad');});
 addEventListener('drop',async e=>{e.preventDefault();document.body.classList.remove('nad');const it=e.dataTransfer.items&&e.dataTransfer.items[0],hp=it&&it.getAsFileSystemHandle?it.getAsFileSystemHandle():null,f=e.dataTransfer.files[0];await otworz(f);if(hp&&S){try{S.uchwyt=await hp;}catch(x){}}});
-$('graj').onclick=grajStop;$('odsl').onclick=()=>S&&S.sel&&graj([S.sel.slice()]);$('wytnij').onclick=wytnij;$('cofnij').onclick=cofnij;$('odznacz').onclick=()=>zaznacz(null);
+$('graj').onclick=grajStop;for(const b of document.querySelectorAll('.skok'))b.onclick=()=>S&&idz(S.poz+ +b.dataset.s);$('odsl').onclick=()=>S&&S.sel&&graj([S.sel.slice()]);$('wytnij').onclick=wytnij;$('cofnij').onclick=cofnij;$('odznacz').onclick=()=>zaznacz(null);
 $('poczT').onclick=()=>{if(S)zaznacz(S.poz,S.sel&&S.sel[1]>S.poz?S.sel[1]:S.dur);};$('konT').onclick=()=>{if(S)zaznacz(S.sel&&S.sel[0]<S.poz?S.sel[0]:0,S.poz);};
 $('lupa').onclick=()=>{if(S&&S.sel){const d=S.sel[1]-S.sel[0];S.ile=Math.min(S.dur,Math.max(.25,d*1.2));S.od=Math.max(0,Math.min(S.dur-S.ile,S.sel[0]-(S.ile-d)/2));rysuj();}};
 $('zp').onclick=()=>zoom(.5,S&&S.poz>=S.od&&S.poz<=S.od+S.ile?S.poz:undefined);$('zm').onclick=()=>zoom(2);$('zc').onclick=()=>{if(S){S.od=0;S.ile=S.dur;rysuj();}};
@@ -2170,7 +2170,7 @@ $('zapF').onclick=()=>zapisz(wsp(S.czesci,...S.sel));$('zapC').onclick=()=>zapis
 addEventListener('keydown',e=>{if(!S||/^(INPUT|SELECT)$/.test(e.target.tagName)&&e.target.type!=='range'&&e.target.type!=='checkbox')return;const k=e.key.toLowerCase();
   if(e.ctrlKey&&k==='z'){e.preventDefault();cofnij();}else if(e.ctrlKey||e.altKey||e.metaKey)return;
   else if(k===' '){e.preventDefault();if(e.target.blur)e.target.blur();grajStop();}else if(k==='p')$('poczT').click();else if(k==='k')$('konT').click();else if(k==='delete')wytnij();else if(k==='escape')zaznacz(null);
-  else if(e.target.type!=='range'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();idz(S.poz+(k==='arrowleft'?-1:1)*(e.shiftKey?.1:2));}});
+  else if(e.target.type!=='range'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();idz(S.poz+(k==='arrowleft'?-1:1)*(e.shiftKey?.1:3));}});
 addEventListener('beforeunload',e=>{if(pracuje)e.preventDefault();});
 MediabunnyMp3Encoder.registerMp3Encoder();podepnijFilm();przyciskGraj();
 if(!('AudioDecoder' in window))info('Ta przeglądarka jest za stara. Otwórz program w aktualnym Chrome albo Edge.',true);
